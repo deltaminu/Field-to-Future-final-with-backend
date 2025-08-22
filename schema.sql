@@ -1,0 +1,49 @@
+-- Run these in phpMyAdmin (SQL tab) once.
+
+CREATE TABLE IF NOT EXISTS crops (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nameBn VARCHAR(100) NOT NULL,
+    season VARCHAR(50),
+    region VARCHAR(100),
+    soilPrepBn TEXT,
+    image VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS fertilizers (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    crop VARCHAR(100) NOT NULL,
+    ureaKgPerBigha INT,
+    dapKgPerBigha INT,
+    mopKgPerBigha INT,
+    scheduleBn TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS market_prices (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    crop VARCHAR(100) NOT NULL,
+    region VARCHAR(100) NOT NULL,
+    pricePerKgTk DECIMAL(10,2) NOT NULL,
+    date DATE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS pests (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    crop VARCHAR(100) NOT NULL,
+    nameBn VARCHAR(255) NOT NULL,
+    symptomsBn TEXT NOT NULL,
+    treatmentBn TEXT NOT NULL,
+    image VARCHAR(255) DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS planner (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    month INT NOT NULL,
+    crop VARCHAR(100) NOT NULL,
+    actionType VARCHAR(100) NOT NULL,
+    notesBn TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
